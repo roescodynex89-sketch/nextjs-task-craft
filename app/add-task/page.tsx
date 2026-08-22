@@ -22,10 +22,27 @@ export default function AddTaskPage() {
     },
   });
 
-  const onSubmit = (data: TaskFormData) => {
-    // ব্যাকএন্ড কানেক্ট করার পর এখানে POST API Call বসবে
-    console.log('Submitted Task Data:', data);
-  };
+ const onSubmit = async (data: TaskFormData) => {
+  try {
+    const res = await fetch('http://localhost:5000/api/v1/tasks', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    });
+
+    const result = await res.json();
+
+    if (result.success) {
+      alert('Task added to database!');
+    } else {
+      alert(result.message);
+    }
+  } catch (error) {
+    console.error('Error creating task:', error);
+  }
+};
 
   return (
 
